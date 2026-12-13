@@ -1,0 +1,22 @@
+{
+  "name": "nexus",
+  "version": "1.0.0",
+  "description": "A local tool to track and launch personal projects, built with Tauri.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Clem256/Nexus.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Clem256/Nexus/issues"
+  },
+  "homepage": "https://github.com/Clem256/Nexus#readme",
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}
