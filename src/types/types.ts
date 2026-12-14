@@ -1,7 +1,10 @@
+export type Tone = 'primary' | 'secondary' | 'tertiary' | 'error' | 'outline' | 'neutral' | 'surface';
 export type Priority = 'URGENT' | 'HIGH' | 'NORMAL' | 'LOW';
 export type ProjectStatus = 'online' | 'conflict' | 'library' | 'inactive';
 export type Category = 'rust' | 'web' | 'backend' | 'containerized';
-
+export type ProjectIcon = 'monitor' | 'globe' | 'chart' | 'lock' | 'settings' | 'network';
+export type MetaIcon = 'github' | 'doc' | 'link' | 'external' | 'layers' | 'box' | 'book';
+export type ActionIcon = 'code' | 'terminal' | 'external' | 'download' | 'box';
 
 export interface ActiveProcess {
     pid: number;
@@ -19,6 +22,7 @@ export interface Commit {
     message: string;
     path: string;
     when: string;
+    tone: 'primary' | 'secondary' | 'neutral';
 }
 
 export interface ConfiguredPort {
@@ -30,9 +34,10 @@ export interface ConfiguredPort {
 
 export interface EnvLink {
     id: string;
-    kind: 'github' | 'dev' | 'prod';
+    kind: 'github' | 'jira' | 'staging' | 'prod';
     label: string;
     href: string;
+    badge?: { label: string; tone: Tone; mono?: boolean };
 }
 
 export interface FolderEntry {
@@ -43,10 +48,13 @@ export interface FolderEntry {
 
 export interface MetaItem {
     label: string;
+    icon?: MetaIcon;
     href?: string;
+    tone?: Tone;
+    dot?: Tone;
 }
 
-export interface MileStone {
+export interface Milestone {
     label: string;
     done: number;
     total: number;
@@ -65,30 +73,39 @@ export interface NexusSnapshot {
 export interface Project {
     id: string;
     name: string;
-    path: String;
+    path: string;
+    icon: ProjectIcon;
+    accent: Tone;
     version?: string;
+    categories: Category[];
+    status: ProjectStatus;
+    /** Port displayed in the status badge (online) */
     port?: number;
     /** Badge text for portless projects (e.g., "Package v2.1.0") */
     badge?: string;
     /** Suggested port on startup (inactive project) */
     startPort?: number;
+    /** Conflicting port (conflicting project); the offending process is found via ActiveProcess.status === 'collision' */
     conflictPort?: number;
+    /** Chips displayed on the Projects page cards */
     stack: Tag[];
+    /** Chips displayed in the Dashboard table */
     dashboardTags: Tag[];
     git: { branch: string; state: 'clean' | 'modified' | 'synced'; modified: number };
     /** Right element of the card's 1st Git row (replaces Git status if present) */
     gitRight?: MetaItem;
     /** Optional 2nd row of the card */
     row2?: { left: MetaItem; right?: MetaItem };
-    milestone: MileStone;
+    milestone: Milestone;
     quickActions: [QuickAction, QuickAction];
+    /** Last modified date (ISO) for "Recently Modified" sorting */
     modifiedAt: string;
 }
 
 export interface ProjectProcess {
     port: number;
     label: string;
-    pid: string;
+    pid: number;
     memoryMb: number;
     openUrl?: string;
 }
@@ -108,7 +125,9 @@ export interface ProjectDetail {
 
 export interface QuickAction {
     label: string;
-    href?: string;
+    icon: ActionIcon;
+    kbd?: string;
+    tone?: Tone;
 }
 
 export interface Settings {
@@ -138,28 +157,37 @@ export interface StaticPort {
     key: string;
     note?: string;
     status: 'conflict' | 'offline' | 'active';
-    conflictPid?: string;
+    conflictPid?: number;
 }
 
 export interface Task {
     id: string;
     projectId: string;
     title: string;
+    /** Bracketed prefix: [Core] */
     scope?: string;
+    scopeTone?: Tone;
+    /** #tag */
     tag?: string;
     priority: Priority;
     /** Displayed due date: "Today", "Tomorrow", "Immediate"… */
     due?: string;
-    port?: number;
+    dueTone?: Tone;
+    /** Port chip, e.g., ":8080" */
+    port?: string;
     done: boolean;
     /** "2h ago", "Yesterday" */
     doneAt?: string;
     doneToday?: boolean;
+    /** Present in "Today's Focus" (display order) */
+    focus?: { order: number; hint?: { icon: 'clock' | 'alert' | 'zap'; label: string; tone: Tone }; note?: string };
+    /** Visual highlight (URGENT) in focus */
+    highlight?: boolean;
 }
 
 export interface Tag {
     label: string;
-    href?: string;
+    tone: Tone;
 }
 
 export interface Workspace {
@@ -167,8 +195,9 @@ export interface Workspace {
     version: string;
     appVersion: string;
     dbPath: string;
-    daemon: { online: boolean; port: number};
+    daemon: { online: boolean; port: number };
     watcher: string;
     reposAddedThisMonth: number;
     telemetry: { socketBufferKb: number; latencyMs: number; droppedPackets: number; tap: string; platform: string };
 }
+
