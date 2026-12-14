@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    
+    <linearGradient id="gradOrangeBlue" x1="20%" y1="10%" x2="80%" y2="90%">
+      <stop offset="0%" stop-color="#FF9E44" />
+      <stop offset="45%" stop-color="#C86D51" />
+      <stop offset="75%" stop-color="#584B8A" />
+      <stop offset="100%" stop-color="#3B62A8" />
+    </linearGradient>
+
+    <linearGradient id="gradOrangeGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB75E" />
+      <stop offset="50%" stop-color="#ED8F03" />
+      <stop offset="100%" stop-color="#9A5B4A" />
+    </linearGradient>
+
+    <linearGradient id="gradDarkFacet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8C4A32" />
+      <stop offset="60%" stop-color="#3B3561" />
+      <stop offset="100%" stop-color="#263B6E" />
+    </linearGradient>
+
+    <linearGradient id="gradRocketTrail" x1="80%" y1="10%" x2="20%" y2="90%">
+      <stop offset="0%" stop-color="#FFB75E" />
+      <stop offset="45%" stop-color="#E67E22" />
+      <stop offset="75%" stop-color="#4A3F78" />
+      <stop offset="100%" stop-color="#2D4A85" stop-opacity="0.2" />
+    </linearGradient>
+  </defs>
+
+  
+  <g id="chevron-left">
+    
+    <polygon points="122,162 42,248 76,248 122,198" fill="url(#gradOrangeGold)" />
+    
+    <polygon points="122,162 122,198 104,180" fill="#B85D3B" opacity="0.6" />
+    
+    <polygon points="42,248 122,334 122,298 76,248" fill="url(#gradOrangeBlue)" />
+    
+    <polygon points="42,248 76,248 95,280" fill="url(#gradDarkFacet)" opacity="0.55" />
+  </g>
+
+  
+  <g id="chevron-right">
+    
+    <polygon points="390,162 470,248 436,248 390,198" fill="url(#gradOrangeGold)" />
+    
+    <polygon points="390,162 436,248 415,215" fill="#A64B2A" opacity="0.5" />
+    
+    <polygon points="470,248 390,334 390,298 436,248" fill="url(#gradOrangeBlue)" />
+    
+    <polygon points="436,248 390,298 412,265" fill="#D97236" opacity="0.5" />
+  </g>
+
+  
+  <g id="letter-n-left">
+    
+    <polygon points="154,142 192,142 192,312 154,352" fill="url(#gradOrangeBlue)" />
+    
+    <polygon points="154,142 192,210 154,270" fill="#D97736" opacity="0.45" />
+    <polygon points="154,270 192,210 192,312 154,352" fill="url(#gradDarkFacet)" opacity="0.65" />
+    
+    
+    <polygon points="192,142 252,215 230,242 192,196" fill="url(#gradOrangeGold)" />
+    <polygon points="192,142 230,242 192,196" fill="#B3542D" opacity="0.4" />
+  </g>
+
+  
+  <g id="letter-n-right">
+    
+    <polygon points="274,242 320,298 320,352 252,268" fill="url(#gradOrangeBlue)" />
+    
+    <polygon points="320,232 358,192 358,352 320,352" fill="url(#gradOrangeBlue)" />
+    
+    <polygon points="320,232 358,192 358,280" fill="#9E523B" opacity="0.45" />
+    <polygon points="252,268 320,352 358,352 320,298" fill="#2A3E75" opacity="0.6" />
+  </g>
+
+  
+  <g id="rocket-exhaust">
+    
+    <polygon points="274,195 292,208 134,428 124,422" fill="url(#gradRocketTrail)" />
+    
+    <polygon points="256,222 264,228 176,368 170,364" fill="url(#gradRocketTrail)" opacity="0.85" />
+    
+    <polygon points="296,226 304,232 226,348 220,344" fill="url(#gradRocketTrail)" opacity="0.85" />
+  </g>
+
+  
+  <g id="rocket">
+    
+    <polygon points="268,144 236,162 254,176 276,162" fill="#D97736" />
+    
+    <polygon points="312,172 322,208 298,196 298,176" fill="#463E6E" />
+    
+    
+    <polygon points="272,178 298,195 292,204 266,187" fill="#181C24" />
+
+    
+    <path d="M 332,62 C 304,88 282,126 272,174 L 286,183 L 332,62 Z" fill="url(#gradOrangeGold)" />
+    
+    
+    <path d="M 332,62 C 340,104 328,148 300,192 L 286,183 L 332,62 Z" fill="url(#gradDarkFacet)" />
+
+    
+    <circle cx="308" cy="126" r="12" fill="#141820" />
+    <circle cx="308" cy="126" r="12" fill="none" stroke="#E68A3E" stroke-width="1.5" opacity="0.6" />
+  </g>
+</svg>

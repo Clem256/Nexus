@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --paper: 236 237 239;
+    --panel: 249 249 248;
+    --ink: 21 23 26;
+    --mute: 100 107 116;
+    --faint: 146 152 160;
+    --line: 208 212 217;
+    --run: 13 128 86;
+    --warn: 196 68 8;
+    --stop: 184 36 36;
+    color-scheme: light;
+}
+:root[data-theme='dark'] {
+    --paper: 18 19 22;
+    --panel: 25 26 30;
+    --ink: 235 236 238;
+    --mute: 142 148 157;
+    --faint: 98 104 113;
+    --line: 43 46 52;
+    --run: 70 206 146;
+    --warn: 255 143 82;
+    --stop: 244 106 106;
+    color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+        --paper: 18 19 22;
+        --panel: 25 26 30;
+        --ink: 235 236 238;
+        --mute: 142 148 157;
+        --faint: 98 104 113;
+        --line: 43 46 52;
+        --run: 70 206 146;
+        --warn: 255 143 82;
+        --stop: 244 106 106;
+        color-scheme: dark;
+    }
+}
+
+@layer base {
+    html, body { margin: 0; padding: 0; }
+    body {
+        @apply font-sans;
+        background: rgb(var(--paper));
+        color: rgb(var(--ink));
+        -webkit-font-smoothing: antialiased;
+        overscroll-behavior: none;
+    }
+    input, select, textarea { user-select: text; font: inherit; color: inherit; }
+    .font-mono { font-variant-numeric: tabular-nums; }
+    ::placeholder { color: rgb(var(--faint)); }
+    :focus-visible { outline: 2px solid rgb(var(--ink)); outline-offset: 2px; }
+    input:focus-visible, select:focus-visible { outline-offset: 0; }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+}
+
+@layer utilities {
+    .condensed { font-stretch: 80%; }
+}
