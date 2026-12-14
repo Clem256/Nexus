@@ -1,10 +1,18 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nexus</title>
+    <script>
+        try {
+            var t = localStorage.getItem('nexus-theme');
+            if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch (e) {}
+    </script>
 </head>
-<body>
-$END$
+<body class="select-none">
+<div id="root"></div>
+<script type="module" src="/src/main.tsx"></script>
 </body>
 </html>
